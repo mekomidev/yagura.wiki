@@ -15,6 +15,7 @@
 ## 0.3.0
 
 - Experimental scalability support
+- Add performance testing/profiling(/boasting?)
 
 ## 1.0.0
 
