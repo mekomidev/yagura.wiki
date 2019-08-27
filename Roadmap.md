@@ -21,3 +21,7 @@
 
 - Memory optimizations
 - Reach at least 99% test coverage
+
+## 1.1.0
+
+- Basic CLI tooling (@marcociarrocca)
