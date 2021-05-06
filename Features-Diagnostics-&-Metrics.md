@@ -37,7 +37,10 @@ The server will respond to requests on the following paths:
 This route will always just return HTTP status `200`. If it doesn't, it means that the app is either down (thus acting as a simple healthcheck) or the event loop is too packed to respond before the request times out.
 
 ### `/ready`
+This route checks whether the event loop delay is smaller than the readiness threshold (defaults to `2000` milliseconds) and if so, returns HTTP status `200`, otherwise returning HTTP status `503`.
+An alternative readiness threshold can be defined via the `YAGURA_READY_THRESHOLD` environment variable.
 
-An alternative limit can be defined via `YAGURA_READY_THRESHOLD`
+> **Note**: it is generally good practice for a HTTP service to automatically return a 503 code whenever it is under too much pressure. Consider using readiness-checking middleware in the topmost layer of your scaffold.
 
 ## Prometheus support
+TBD
