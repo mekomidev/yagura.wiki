@@ -7,7 +7,7 @@ More on this in the following section.
 # Dynamic service management
 - Register multiple services
 - Register multiple versions of the same Service (by vendor)
-- Override previously registered Service with another
+- Override previously registered Service with another **at runtime**
 - Request a specific version of a Service, or request a Proxy
 
 This feature has the following use-cases:
