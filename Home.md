@@ -16,6 +16,8 @@ Having received an Event, a Layer can do the following:
 - **Return** or pass the Event to the next Layer
   - Layers can be used as middleware
 
+The passing-through of Events through Layers is known as "**event flow**".
+
 ## Scaffold
 > A **Scaffold** is an ordered set of Layers, collectively acting as a _pipeline_ for Events to pass through.
 
@@ -30,3 +32,29 @@ Various types of Scaffolds exist:
 Here's a few examples where this can be useful.
 
 TBD
+
+## Service
+> A `Service` is a utility class exposing additional functionality to Layers without affecting Event flow.
+
+As a feature, Yagura offers service management. 
+
+Services can also emit events to Yagura. A practical example could be a `HttpServer` service or `MQEmitter`.
+
+### Registering a Service
+
+More on that in the following subsection.
+
+### Service proxy
+The `Yagura` class offers a `getServiceProxy()` which instead of returning a Service object, returns a proxy to the Service instance of that type currently registered.
+
+As a result, even if the Service gets overridden by another at runtime, you will automatically have access to the new one.
+
+Example:
+```typescript
+const logger: LoggerService = this.yagura.getServiceProxy('Logger'); // returns an instance of DefaultLogger
+logger.print("hello"); // -> "hello"
+this.yagura.registerService(new UppercaseLogger());
+logger.print("hello"); // -> "HELLO"
+```
+
+As you can see, no matter where from in the code a Service is overridden, as long as you've requested a proxy, you'll never need to manually ask Yagura for the latest version.
