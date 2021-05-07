@@ -36,25 +36,9 @@ TBD
 ## Service
 > A `Service` is a utility class exposing additional functionality to Layers without affecting Event flow.
 
-As a feature, Yagura offers service management. 
+One Service built into Yagura is 'Logger', implemented by `DefaultLogger`.
 
-Services can also emit events to Yagura. A practical example could be a `HttpServer` service or `MQEmitter`.
+Other examples of a classic Service could be a `DatabaseConnection`, with methods such as `getById()` or `createEntry()`, or  
+**Services can also emit events** to Yagura. A practical example could be a `HttpServer` service or `MQEmitter`.
 
-### Registering a Service
-
-More on that in the following subsection.
-
-### Service proxy
-The `Yagura` class offers a `getServiceProxy()` which instead of returning a Service object, returns a proxy to the Service instance of that type currently registered.
-
-As a result, even if the Service gets overridden by another at runtime, you will automatically have access to the new one.
-
-Example:
-```typescript
-const logger: LoggerService = this.yagura.getServiceProxy('Logger'); // returns an instance of DefaultLogger
-logger.print("hello"); // -> "hello"
-this.yagura.registerService(new UppercaseLogger());
-logger.print("hello"); // -> "HELLO"
-```
-
-As you can see, no matter where from in the code a Service is overridden, as long as you've requested a proxy, you'll never need to manually ask Yagura for the latest version.
+However, the most interesting part of Service implementation is _dynamic service management_. Read more on the [Services](https://github.com/mekomidev/yagura/wiki/Features_Services) feature page
