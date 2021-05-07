@@ -31,3 +31,6 @@
 
 ### 1.1.1
 - Prometheus metrics support
+
+## 1.2.0
+- Upgrade to ES2020
