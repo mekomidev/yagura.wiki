@@ -41,4 +41,4 @@ One Service built into Yagura is 'Logger', implemented by `DefaultLogger`.
 Other examples of a classic Service could be a `DatabaseConnection`, with methods such as `getById()` or `createEntry()`, or  
 **Services can also emit events** to Yagura. A practical example could be a `HttpServer` service or `MQEmitter`.
 
-However, the most interesting part of Service implementation is _dynamic service management_. Read more on the [Services](https://github.com/mekomidev/yagura/wiki/Features-Services) feature page
+However, the most interesting part of Service implementation is _dynamic service management_. Read more on the [Service](https://github.com/mekomidev/yagura/wiki/Features-Service) feature page
