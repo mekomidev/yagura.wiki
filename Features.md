@@ -1,8 +1,8 @@
 List of features:
 
-- Easy configuration
+- Declarative configuration
 - Layer-based event handling
-- Services
+- Dynamic service management
 - Error handling
 - Built-in basic logging
 
