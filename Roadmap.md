@@ -34,3 +34,8 @@
 
 ## 1.2.0
 - Upgrade to ES2020
+- Data persistence & State restoration
+
+# 2.0.0
+- First LTS release
+- (Features TBD)
